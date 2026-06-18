@@ -1,7 +1,7 @@
 x = 10
 
 def foo():
-    global x
+  #  global x
     print(f"x is {x}")
     x = 20
 foo() # this will raise an error because x is not defined in the local scope
@@ -11,7 +11,7 @@ foo() # this will raise an error because x is not defined in the local scope
 def outer():
     count = 0
     def inner():
-        nonlocal count
+        #nonlocal count
         count = count +1
         return count
     return inner
