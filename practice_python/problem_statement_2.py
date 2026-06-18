@@ -2,21 +2,34 @@ import time
 
 
 
-def rate_limite(calls = 3, period = 10):
-    func_calls = []
+def rate_limit(calls=3, period=10):
     def decorator(func):
+        call_times = []              # tracks timestamps of ALL recent calls
+
         def wrapper(*args, **kwargs):
-            nonlocal func_calls
             current_time = time.time()
-            if(len(func_calls) >= calls):
+
+            # Remove calls that are OLDER than the period window
+            # Only keep calls within the last "period" seconds
+            #new_list = [t for t in call_times if t > 1]  # create filtered list
+            #call_times.clear()                             # empty original
+            #call_times.extend(new_list)                    # fill with new items
+            # if we not use the [:] then it will not modify the original list in place but 
+            # create a new list and assign it to the call_times variable
+            # we want to modify the original list in place so we use the [:] to modify the original list in place
+            call_times[:] = [time for time in call_times if current_time - time < period]
+            #              ↑↑ modifies list IN PLACE (nonlocal not needed!)
+
+            # Check if we've hit the limit within the current window
+            if len(call_times) >= calls:
                 oldest_call = call_times[0]
-                if(current_time - func_calls[0] < period):
-                    raise Exception(f"Rate limit exceeded. Please try again in {period - (current_time - func_calls[0])} seconds")
-                else:
-                    func_calls = []
-            func_calls.append(current_time)
-            result = func(*args, **kwargs)
-            return result
+                wait_time = period - (current_time - oldest_call)
+                raise Exception(f"Rate limit exceeded! Try again in {wait_time:.1f}s")
+
+            # Allow the call — record timestamp and run function
+            call_times.append(current_time)
+            return func(*args, **kwargs)
+
         return wrapper
     return decorator
 
@@ -28,6 +41,6 @@ def send_sms(message):
 send_sms("Hello")   # SMS sent: Hello
 send_sms("Hello")   # SMS sent: Hello
 send_sms("Hello")   # SMS sent: Hello
-time.sleep(8)
+time.sleep(10)
 send_sms("Hello")   # SMS sent: Hello
 send_sms("Hello")   # SMS sent: Hello
