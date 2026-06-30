@@ -128,3 +128,4 @@
 # so when you type pyhton system look into each directly
 # The system will find the python program in /opt/custompython/bin and run it.
 # you need to create an virtual envirnment off this
+# by change the path varaible from gloabl pyhton interpreater to own own virtual envirnment  whihc has its own python interpreater and libraries
