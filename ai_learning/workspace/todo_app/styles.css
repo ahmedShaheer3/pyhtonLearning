@@ -1,0 +1,202 @@
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Tab active state stylings */
+.active-tab {
+    background-color: #ffffff !important;
+    color: #7c3aed !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.dark .active-tab {
+    background-color: #0f172a !important;
+    color: #a78bfa !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-out {
+    animation: fadeOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Checkbox Design */
+.custom-checkbox {
+    position: relative;
+    cursor: pointer;
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: relative;
+    display: block;
+    height: 22px;
+    width: 22px;
+    background-color: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.dark .checkmark {
+    background-color: #1e293b;
+    border-color: #475569;
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: #8b5cf6;
+    background-color: #ede9fe;
+}
+
+.dark .custom-checkbox:hover input ~ .checkmark {
+    border-color: #a78bfa;
+    background-color: #2e1065;
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: #8b5cf6;
+    border-color: #8b5cf6;
+}
+
+.dark .custom-checkbox input:checked ~ .checkmark {
+    background-color: #a78bfa;
+    border-color: #a78bfa;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.dark .custom-checkbox .checkmark:after {
+    border-color: #0f172a;
+}
+
+/* Overdue item custom highlight animation */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+    }
+}
+
+.overdue-pulse {
+    animation: pulseGlow 2s infinite;
+}
+
+/* Strikethrough effect on text */
+.strikethrough {
+    position: relative;
+}
+
+.strikethrough::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+.task-completed .strikethrough::after {
+    transform: scaleX(1);
+}
+
+/* Category/Tag badges colors */
+.tag-work { background-color: #dbeafe; color: #1e40af; }
+.dark .tag-work { background-color: #1e3a8a; color: #93c5fd; }
+
+.tag-personal { background-color: #fef3c7; color: #92400e; }
+.dark .tag-personal { background-color: #78350f; color: #fde68a; }
+
+.tag-education { background-color: #f3e8ff; color: #6b21a8; }
+.dark .tag-education { background-color: #581c87; color: #e9d5ff; }
+
+.tag-shopping { background-color: #e2fbf0; color: #065f46; }
+.dark .tag-shopping { background-color: #064e3b; color: #a7f3d0; }
+
+.tag-health { background-color: #fee2e2; color: #991b1b; }
+.dark .tag-health { background-color: #7f1d1d; color: #fca5a5; }
+
+.tag-finance { background-color: #e0f2fe; color: #075985; }
+.dark .tag-finance { background-color: #0c4a6e; color: #7dd3fc; }
+
+.tag-other { background-color: #f1f5f9; color: #334155; }
+.dark .tag-other { background-color: #334155; color: #cbd5e1; }
