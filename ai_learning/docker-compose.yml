@@ -15,6 +15,12 @@ services:
         target: /qdrant/config/production.yaml
     volumes:
       - ./qdrant_data:/qdrant/storage
+  valkey:
+    image: valkey/valkey
+    container_name: valkey
+    restart: always
+    ports:
+      - 6379:6379
 
 configs:
   qdrant_config:

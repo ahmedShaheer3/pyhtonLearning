@@ -38,7 +38,7 @@ print("Uploading vectors to Qdrant...")
 vector_store = QdrantVectorStore.from_documents(
     documents=text_chunks,            # Corrected parameter name is 'documents' (not 'docs')
     embedding=google_embedding,
-    collection_name="learning_rag",
+    collection_name="creatormate_docs",
     url=qdrant_url,                   # Recommended connection method for langchain-qdrant
 )
 
