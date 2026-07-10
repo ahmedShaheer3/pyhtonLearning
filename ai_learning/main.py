@@ -13,7 +13,7 @@ def main():
     # start 3 workers for parallel job processing
     for i in range(3):
         worker = subprocess.Popen(
-            ["uv", "run", "rq", "worker", "--url", "redis://localhost:6379"]
+            ["uv", "run", "rq", "worker", "--url", "redis://localhost:6379","--worker-class", "rq.SimpleWorker"]
         )
         workers.append(worker)
         print(f"Worker {i+1} started")
