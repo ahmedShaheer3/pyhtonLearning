@@ -22,7 +22,19 @@ services:
     ports:
       - 6379:6379
 
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    restart: always
+    ports:
+      - 27017:27017
+    volumes:
+      - ./mongodb_data:/data/db
+
 configs:
   qdrant_config:
     content: |
       log_level: INFO
+
+volumes:
+  mongodb_data:
