@@ -6,7 +6,7 @@
 # Each connection has a weight (a number) that determines how strongly one node's output influences the next node.
 # So if you have, say, 1,000 nodes in one layer fully connected to 1,000 nodes in the next layer, that's 1,000 × 1,000 = 1,000,000 parameters just for that one connection layer — way more parameters than nodes. 
 # This is why a "32 billion parameter" model doesn't have 32 billion neurons — it has a much smaller number of actual nodes, but a huge number of weighted connections between them 
-#Training tokens ==> means the total tokens used to train the modal 
+# Training tokens ==> means the total tokens used to train the modal 
 # transformer ==> Yes, at its core, a Transformer-based LLM is fundamentally doing one thing repeatedly: given everything so far, predict the most likely next token. 
 # Generating a whole response is just this process repeated token by token, each new token added back into the input for predicting the next one 
 
