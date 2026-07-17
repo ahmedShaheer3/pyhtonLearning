@@ -50,14 +50,12 @@
 # data saved in ector db is of high dimension vector. more than 1000 dimensions. or even 1500 diension
 # in vector db saved does not saved in rows and coulum rather the saved is saved among a cluster of varous dimension adn saved
 # on that part of clucter whihc got similar meaning like dogs and cannies saved on same cluster beacuse of the meaninng
-#When you search for "How to fix a laptop," the database first looks at the "Technology/Hardware" neighborhood and ignores the 
+# When you search for "How to fix a laptop," the database first looks at the "Technology/Hardware" neighborhood and ignores the 
 # Cooking/Recipes" neighborhood entirely. This makes the search incredibly fast.
 # in vector db you search the realtion and meaning of the data
 # a vector can be realtable to mutiple clustors like a smart wathc can be meaningful to both fitness and technology.
 
 #--------------How the searching is being done-------------------
-
-
 # For example: "The espresso machine's pressure valve is clogged."
 # Here is how the database divides the labor:
 # System A: The Vector Index (The Graph/Map)
@@ -81,7 +79,7 @@
 # It just stores them. But as you add hundreds, thousands, or millions of chunks, the Vector DB runs background algorithms 
 # to organize the chaos.
 
-#--------------------#How the cluster is being created? ------------
+#--------------------How the cluster is being created? ------------#
 # Instead of drawing neighborhood borders, this method connects your chunks like friends in a social network.
 
 # First Insertion: You insert Chunk A. It sits alone.
@@ -93,3 +91,5 @@
 # Result: Naturally, all the fitness chunks end up tightly connected to each other because they are close in space, 
 # and all the tech chunks connect to each other. Your "Smartwatch" chunk gets connected to both fields because its vector 
 # sits mathematically right in the middle of them, acting as a structural bridge between the two webs.
+
+
