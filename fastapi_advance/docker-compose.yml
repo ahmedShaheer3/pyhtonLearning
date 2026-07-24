@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine # lightweight alpine version
+    container_name: fastapi_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fastapi_db
+    ports:
+      - "5432:5432" # host:container — access from your machine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # persist data between restarts
+
+volumes:
+  postgres_data: # named volume — survives container restarts
